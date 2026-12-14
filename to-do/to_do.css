@@ -1,0 +1,152 @@
+body    {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(227, 227, 227);
+}   
+main{
+    width: 100%;
+    height: 90vh;
+    background-color: rgb(227, 227, 227);
+}
+
+/* this section is shown when there is no tasks. */
+#no-task    {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2vh;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10vh;
+    font-size:x-large;
+}
+.no-task-img {
+    height: 7vh;
+    width: 7vh;
+    border-radius: 50%;
+}
+
+/* button to add a task. */
+#add-task-btn    {
+    height: 7vmin;
+    width: 7vmin;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-family:'Times New Roman', Times, serif;
+    color: white;
+    padding: 5vmin;
+    border-radius: 50%;
+    background-color: rgb(16, 40, 60);
+    bottom: 10vmin;
+    right: 10vmin;
+    position: fixed;
+    border: 0;
+}
+
+/* the prompt box that opens after clicking the add-task button. */
+#prompt-box  {
+    display: none;
+    flex-direction: column;
+    row-gap: 15px;
+    width: 74vmin;
+    padding: 3vh 4vmin 3vh 4vmin;
+    border-radius: 2vh;
+    margin-top: -25vh;
+    z-index: 2;
+    position: fixed;
+    background-color: white;
+}
+.prompt-main     {
+    display: flex;
+    flex-direction: row;
+    column-gap: 10px;
+    align-items: center;
+}
+.prompt-footer     {
+    display: flex;
+    justify-content: end;
+}
+#pointer, #prompt-text, #submit-btn {
+    font-size: x-large;
+    border: none;
+}
+#pointer {
+    width: 13px;
+    height: 13px;
+    z-index: 1;
+    border: 1px solid black;
+    border-radius: 5px;
+    margin-top: 2px;
+}
+#prompt-text   {
+    width: 69vmin;
+    height: 30px;
+    min-height: 30px;
+    max-height: 100px;
+    resize: none;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    font:inherit;
+    color: black;
+    font-size: 24px;
+    line-height: 30px;
+    box-sizing: content-box;
+    background: transparent;
+}
+#prompt-text:focus{
+    outline: none;
+    box-shadow: none;
+}
+#submit-btn {
+    font:inherit;
+    font-size: 24px;
+    background: transparent;
+}
+
+/* the whole task list content. */
+#list-box, #task-done-list-box    {
+    display: flex;
+    column-gap: 3vh;
+    row-gap: 2vh;
+    flex-wrap: wrap;
+}
+
+.task-box {
+    display: flex;
+    flex-direction: row;
+    column-gap: 0.7vh;
+    align-items: center;
+    border-radius: 4vh;
+    font-size: 1.2rem;
+    background-color: lightblue;
+}
+#check-area {
+    background-color: rgb(55, 149, 77);
+    padding: 2vh 0 2vh 1.8vh;
+    border-top-left-radius: 4vh;
+    border-bottom-left-radius: 4vh;
+}
+
+#task-text  {
+    background-color: blueviolet;
+    padding: 2vh 2.2vh 2vh 0;
+    border-top-right-radius: 4vh;
+    border-bottom-right-radius: 4vh;
+}
+
+@media (min-width: 630px)   {
+    #prompt-box  {
+    padding: 3vh 3vmin 3vh 3vmin;
+        width: 54vmin;
+    }
+    #prompt-text   {
+        width: 55vmin;
+    }
+}

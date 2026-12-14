@@ -1,0 +1,101 @@
+body    {
+    background-color: rgb(227, 227, 227);
+    position: relative;
+    margin: 0;
+    padding: 0 15px;
+}
+
+header    {
+    height: 10vh;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    column-gap: 10vmin;
+}
+
+.head-icons {
+    height: 6vmin;
+    width: 6vmin;
+    border-radius: 50%;
+}
+
+#add-note-btn    {
+    height: 7vmin;
+    width: 7vmin;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-family:'Times New Roman', Times, serif;
+    color: white;
+    padding: 5vmin;
+    border-radius: 50%;
+    background-color: rgb(16, 40, 60);
+    bottom: 10vmin;
+    right: 10vmin;
+    position: fixed;
+    border: 0;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    column-gap: 0.7rem;
+    align-items: center;
+    height: 7vmin;
+    top: 11vh;
+    z-index: 0;
+}
+
+#categories {
+    display: flex;
+    column-gap: 0.6rem;
+    overflow-y: auto;
+    scrollbar-width: none;
+    align-items: center;
+    height: 4.5vh;
+    top: 0;
+    z-index: 2;
+}
+
+.category-btn {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    border: none;
+    height: 4.5vh;
+    border-radius: 0.75rem;
+    background-color: rgb(254, 252, 252);
+    color: black;
+    font-size: 2vh;
+    padding: 0 0.7rem;
+    font-weight: 600;
+}
+
+#add-category-btn    {
+    height: 4.5vh;
+    width: 4.5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3vh;
+    font-family:'Times New Roman', Times, serif;
+    color: black;
+    border-radius: 50%;
+    background-color: rgb(255, 255, 255);
+    z-index: 3;
+    border: 0;
+}
+
+.links  {
+    text-decoration: none;
+}
+
+#main    {
+    height: 10vh;
+    background-color: aquamarine;
+}
+
+#notes-body {
+    background-color: bisque;
+}
