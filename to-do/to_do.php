@@ -49,28 +49,55 @@ database-name : note_plus_todo
     $row = mysqli_fetch_assoc($count_result);
     if($row['total'] == 0)  {
 ?>
+
         <div id="no-task">
             <img src="../img/yuta.jpg" class="no-task-img">
             <div>No tasks here yet</div>
         </div>
+
 <?php
     } else {
         $show_task_query = "select * from to_do";
         $tasks = mysqli_query($link, $show_task_query);
         while($task = mysqli_fetch_assoc($tasks)) {
+            if($task['status'] == "incomplete") {
 ?>
-
-        <div id="list-box">
+            <div id="list-box">
             <div class="task-box">
-                <div id="check-area"><input type="checkbox" name="checkbox" id="task-checkbox"></div>
+                <div id="check-area">
+                    <span class="status">incomplete</span>
+                    <input type="checkbox" name="checkbox" id="task-checkbox"></div>
                 <div id="task-text">
+
                     <?php 
-                        echo htmlspecialchars($task['task']); 
+                        echo htmlspecialchars($task['task'])."<br>"; 
+                        echo htmlspecialchars($task['status']); 
                     ?>
+
                 </div>
-            </div>    
+            </div>  
             
+        <?php
+            } else {             
+        ?>
+
+            <div id="list-box">
+            <div class="task-box">
+                <div id="check-area">
+                    <span class="status">complete</span>
+                    <input type="checkbox" name="checkbox" id="task-checkbox"></div>
+                <div id="task-text">
+
+                    <?php 
+                        echo htmlspecialchars($task['task'])."<br>"; 
+                        echo htmlspecialchars($task['status']); 
+                    ?>
+
+                </div>
+            </div>     
+
 <?php
+            }
         }
     } 
 ?>

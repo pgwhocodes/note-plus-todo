@@ -128,7 +128,7 @@ main{
     background-color: lightblue;
 }
 #check-area {
-    background-color: rgb(55, 149, 77);
+    background-color: rgb(255, 0, 0);
     padding: 2vh 0 2vh 1.8vh;
     border-top-left-radius: 4vh;
     border-bottom-left-radius: 4vh;

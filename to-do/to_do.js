@@ -6,6 +6,7 @@ let promptInput = document.querySelector("#prompt-text");
 let promptDone = document.querySelector("#submit-btn");
 let taskBox = document.querySelectorAll(".task-box");
 
+
 addTask.addEventListener("click", () => {
     promptBox.style.display = "flex";
     header.style.opacity = main.style.opacity = addTask.style.opacity = "0.4";
@@ -26,15 +27,27 @@ main.addEventListener("click", () => {
 });
 
 taskBox.forEach((singletaskBox) => {
+
     singletaskBox.querySelector("#task-text").addEventListener("click", () => {
         console.log("yo");
     }); 
+
     singletaskBox.querySelector("#check-area").addEventListener("click", () => {
-        console.log("tick");
+
+        if(singletaskBox.querySelector(".status").innerText == "complete") {
+            singletaskBox.querySelector(".status").innerText = "incomplete";
+            singletaskBox.querySelector("#check-area").style.backgroundColor = "rgb(255, 0, 0)";
+        }   
+        else    {
+            if(singletaskBox.querySelector(".status").innerText == "incomplete") {
+                singletaskBox.querySelector(".status").innerText = "complete";
+                singletaskBox.querySelector("#check-area").style.backgroundColor = "rgb(92, 225, 62)";
+            }
+        }
+
     }); 
+
 })
-
-
 
 promptDone.addEventListener("click", () => {
     promptBoxVan();
