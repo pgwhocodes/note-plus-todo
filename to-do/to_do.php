@@ -43,65 +43,78 @@ database-name : note_plus_todo
 
     <main>
 
-<?php
-    $count_query = "select count(*) as total from to_do";
-    $count_result = mysqli_query($link, $count_query);
-    $row = mysqli_fetch_assoc($count_result);
-    if($row['total'] == 0)  {
-?>
+        <?php
+            $count_query = "select count(*) as total from to_do";
+            $count_result = mysqli_query($link, $count_query);
+            $row = mysqli_fetch_assoc($count_result);
+            if($row['total'] == 0)  {
+        ?>
 
         <div id="no-task">
             <img src="../img/yuta.jpg" class="no-task-img">
             <div>No tasks here yet</div>
         </div>
 
-<?php
-    } else {
-        $show_task_query = "select * from to_do";
-        $tasks = mysqli_query($link, $show_task_query);
-        while($task = mysqli_fetch_assoc($tasks)) {
-            if($task['status'] == "incomplete") {
-?>
-            <div id="list-box">
-            <div class="task-box">
-                <div id="check-area">
-                    <span class="status">incomplete</span>
-                    <input type="checkbox" name="checkbox" id="task-checkbox"></div>
-                <div id="task-text">
+        <?php
+            } else {
+                $show_task_query = "select * from to_do";
+                $tasks = mysqli_query($link, $show_task_query);
+        ?>
+            <form method="POST" action="" id="something">
+        <?php
+                while($task = mysqli_fetch_assoc($tasks)) {
+                    if($task['status'] == "complete") {
+        ?>
 
-                    <?php 
-                        echo htmlspecialchars($task['task'])."<br>"; 
-                        echo htmlspecialchars($task['status']); 
-                    ?>
+        <div class="task-box">
+            <div id="check-area">
+                <span class="status">complete</span>
+                <input type="checkbox" name="c-checkbox[]" id="c-checkbox"></div>
+            <div id="task-text">
 
-                </div>
-            </div>  
-            
+                <?php 
+                    echo htmlspecialchars($task['task'])."<br>"; 
+                    echo htmlspecialchars($task['status']); 
+                ?>
+
+            </div>
+        </div>  
+        
         <?php
             } else {             
         ?>
 
-            <div id="list-box">
-            <div class="task-box">
-                <div id="check-area">
-                    <span class="status">complete</span>
-                    <input type="checkbox" name="checkbox" id="task-checkbox"></div>
-                <div id="task-text">
+        <div class="task-box">
+            <div id="check-area">
+                <span class="status">incomplete</span>
+                <input type="checkbox" name="in-checkbox[]" id="in-checkbox"></div>
+            <div id="task-text">
 
-                    <?php 
-                        echo htmlspecialchars($task['task'])."<br>"; 
-                        echo htmlspecialchars($task['status']); 
-                    ?>
+                <?php 
+                    echo htmlspecialchars($task['task'])."<br>"; 
+                    echo htmlspecialchars($task['status']); 
+                ?>
 
-                </div>
-            </div>     
+            </div>
+        </div>    
 
-<?php
+        <?php
+                    }
+                }
+        ?>  
+                <input type="submit" name="sumbit" value="Sub">
+                        <?php
+                            if(isset($_POST['submit'])) {
+                                echo "done";
+                            }
+                        ?>
+                </form>
+        <?php
+            if(isset($_POST['incheckbox[]'])) {
+                echo "yes";
             }
-        }
-    } 
-?>
-        </div>
+            }
+        ?>
 
     </main>
 
