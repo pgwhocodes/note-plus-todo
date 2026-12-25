@@ -21,6 +21,16 @@ database-name : note_plus_todo
             }; 
         }
     }
+    if(isset($_POST['task_id']) && is_scalar($_POST['task_id']) && ctype_digit((string) $_POST['task_id'])) {
+        $task_id = (int) $_POST['task_id'];
+        $status = isset($_POST['complete']) ? "complete" : "incomplete";
+        $stmt = mysqli_prepare($link, "update to_do set status=? where task_id=?");
+        mysqli_stmt_bind_param($stmt, "si", $status, $task_id);
+        if(mysqli_stmt_execute($stmt)) {
+            header("Location: to_do.php");
+            exit;
+        }
+    }
 ?>  
 
 <!DOCTYPE html>
@@ -57,64 +67,62 @@ database-name : note_plus_todo
 
         <?php
             } else {
-                $show_task_query = "select * from to_do";
+                $show_task_query = "select * from to_do order by status = 'complete', task_id";
                 $tasks = mysqli_query($link, $show_task_query);
         ?>
-            <form method="POST" action="" id="something">
-        <?php
+        <div id="list-box">
+            <?php
                 while($task = mysqli_fetch_assoc($tasks)) {
-                    if($task['status'] == "complete") {
-        ?>
+                    if($task['status'] == "incomplete") {
+             ?>
 
-        <div class="task-box">
-            <div id="check-area">
-                <span class="status">complete</span>
-                <input type="checkbox" name="c-checkbox[]" id="c-checkbox"></div>
-            <div id="task-text">
+            <form method="POST" action="">
+                <input type="hidden" name="task_id" value="<?= $task['task_id'] ?>">
+            <div class="task-box">
+                <div id="check-area">
+                    <span class="status">
+                        <?php echo htmlspecialchars($task['status']); ?>
+                    </span>
+                    <input type="checkbox" name="complete" value="1" onchange="this.form.submit()">
+                </div>
+                <div id="task-text">
 
-                <?php 
-                    echo htmlspecialchars($task['task'])."<br>"; 
-                    echo htmlspecialchars($task['status']); 
-                ?>
+                    <?php 
+                        echo htmlspecialchars($task['task'])."<br>"; 
+                    ?>
 
+                </div>
             </div>
-        </div>  
-        
-        <?php
-            } else {             
-        ?>
+            </form>
+            <?php
+                    }  else {
+            ?>
+            <form method="POST" action="">
+                <input type="hidden" name="task_id" value="<?= $task['task_id'] ?>">   
+            <div class="task-box">
+                <div id="check-area">
+                    <span class="status">
+                        <?php echo htmlspecialchars($task['status']); ?>
+                    </span>
+                    <input type="checkbox" name="complete" value="1" onchange="this.form.submit()" checked>
+                </div>
+                <div id="task-text">
 
-        <div class="task-box">
-            <div id="check-area">
-                <span class="status">incomplete</span>
-                <input type="checkbox" name="in-checkbox[]" id="in-checkbox"></div>
-            <div id="task-text">
+                    <?php 
+                        echo htmlspecialchars($task['task'])."<br>"; 
+                    ?>
 
-                <?php 
-                    echo htmlspecialchars($task['task'])."<br>"; 
-                    echo htmlspecialchars($task['status']); 
-                ?>
-
+                </div>
             </div>
-        </div>    
-
-        <?php
-                    }
-                }
-        ?>  
-                <input type="submit" name="sumbit" value="Sub">
-                        <?php
-                            if(isset($_POST['submit'])) {
-                                echo "done";
-                            }
-                        ?>
-                </form>
-        <?php
-            if(isset($_POST['incheckbox[]'])) {
-                echo "yes";
-            }
-            }
-        ?>
+            </form>
+     
+            <?php
+                        }
+                    } //while loop ends here
+        ?></div><?php
+                } //big else block ends here
+            
+            ?>
 
     </main>
 
